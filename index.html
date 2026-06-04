@@ -95,9 +95,41 @@
         // MA'LUMOTLAR BAZASI (Mavzular, Nazariya va Har biriga oid testlar)
         const database = {
             1: [
-                { id: "m1", title: "Tub sonlar", theory: "Faqat o'ziga va birga bo'linadigan birdan katta sonlar tub sonlar deyiladi. Misol: 2, 3, 5, 7, 11...", tests: generateSampleTests("Tub sonlar", 25) },
-                { id: "m2", title: "Oddiy kasrlar", theory: "Butunning bir yoki bir nechta qismini ifodalovchi son kasr deyiladi.", tests: generateSampleTests("Oddiy kasrlar", 25) }
+                            1: [
+                { 
+                    id: "m1", 
+                    title: "Tub va murakkab sonlar. Bo'linish belgilari", 
+                    theory: "<b>1. Tub va murakkab sonlar:</b> Faqat o'ziga va 1 burchagiga (birlik) bo'linadigan birdan katta natural sonlar <b>tub sonlar</b> deyiladi (Masalan: 2, 3, 5, 7, 11, 13...). 1 dan katta bo'lgan va tub bo'lmagan (ya'ni 2 tadan ko'p bo'luvchiga ega) sonlar <b>murakkab sonlar</b> deyiladi (Masalan: 4, 6, 8, 9, 10...). 1 soni tub ham, murakkab ham emas. 2 - yagona juft tub son.<br><br><b>2. Bo'linish belgilari:</b><br>- <b>2 ga:</b> Oxirgi raqami juft bo'lsa.<br>- <b>3 ga va 9 ga:</b> Raqamlar yig'indisi 3 yoki 9 ga bo'linsa.<br>- <b>4 ga:</b> Oxirgi ikki raqami 00 bo'lsa yoki 4 ga bo'linsa.<br>- <b>5 ga:</b> Oxirgi raqami 0 yoki 5 bo'lsa.<br>- <b>6 ga:</b> Ham 2 ga, ham 3 ga bo'linsa.<br>- <b>8 ga:</b> Oxirgi uchta raqami 8 ga bo'linsa.<br>- <b>10 ga:</b> Oxirgi raqami 0 bo'lsa.", 
+                    tests: [
+                        { q: "Quyidagi sonlardan qaysi biri tub son?", options: ["A) 91", "B) 51", "C) 87", "D) 97"], correct: 3 },
+                        { q: "1 dan 20 gacha bo'lgan natural sonlar orasida nechta tub son bor?", options: ["A) 7 ta", "B) 8 ta", "C) 9 ta", "D) 6 ta"], correct: 1 },
+                        { q: "Quyidagi mulohazalardan qaysi biri noto'g'ri?", options: ["A) Barcha tub sonlar toq", "B) 2 - eng kichik tub son", "C) 1 tub ham, murakkab ham emas", "D) Ikki tub sonning ko'paytmasi murakkab son bo'ladi"], correct: 0 },
+                        { q: "Quyidagi sonlardan qaysi biri 3 ga qoldiqsiz bo'linadi, lekin 9 ga bo'linmaydi?", options: ["A) 243", "B) 108", "C) 111", "D) 333"], correct: 2 },
+                        { q: "4x53 yetti xonali son emas, to'rt xonali son 9 ga bo'linishi uchun x o'rniga qanday raqam qo'yilishi kerak?", options: ["A) 4", "B) 6", "C) 5", "D) 3"], correct: 1 },
+                        { q: "Eng kichik murakkab son va eng kichik tub sonning ko'paytmasini toping.", options: ["A) 4", "B) 6", "C) 8", "D) 2"], correct: 2 },
+                        { q: "Quyidagi sonlardan qaysi biri 6 ga qoldiqsiz bo'linadi?", options: ["A) 412", "B) 324", "C) 513", "D) 104"], correct: 1 },
+                        { q: "34A2 to'rt xonali son 4 ga qoldiqsiz bo'linsa, A raqami qabul qilishi mumkin bo'lgan eng katta qiymatni toping.", options: ["A) 8", "B) 9", "C) 7", "D) 6"], correct: 1 },
+                        { q: "Ikkita tub sonning yig'indisi 31 ga teng bo'lsa, ularning ko'paytmasini toping.", options: ["A) 58", "B) 62", "C) 87", "D) 116"], correct: 0 },
+                        { q: "Quyidagi sonlardan qaysi biri 5 ga ham, 9 ga ham qoldiqsiz bo'linadi?", options: ["A) 455", "B) 135", "C) 2705", "D) 995"], correct: 1 },
+                        { q: "30 dan kichik nechta murakkab natural son bor?", options: ["A) 19 ta", "B) 18 ta", "C) 20 ta", "D) 17 ta"], correct: 1 },
+                        { q: "Sonni 12 ga bo'lganda qoldiq 5 bo'lsa, shu sonni 3 ga bo'lgandagi qoldiqni toping.", options: ["A) 1", "B) 2", "C) 0", "D) 3"], correct: 1 },
+                        { q: "Raqamlari turlicha bo'lgan eng kichik uch xonali murakkab sonni ko'rsating.", options: ["A) 100", "B) 101", "C) 102", "D) 103"], correct: 2 },
+                        { q: "Qaysi juftlik o'zaro tub sonlardan iborat?", options: ["A) (9; 15)", "B) (8; 12)", "C) (14; 25)", "D) (21; 14)"], correct: 2 },
+                        { q: "725X soni 2 ga ham, 5 ga ham bo'linishi uchun X0 ko'paytma qanday bo'lishi kerak, ya'ni X raqami nechaga teng?", options: ["A) 5", "B) 2", "C) 0", "D) Xohlagan raqam"], correct: 2 },
+                        { q: "Quyidagi sonlardan qaysi biri murakkab son emas?", options: ["A) 111", "B) 221", "C) 101", "D) 143"], correct: 2 },
+                        { q: "N natural sonni 5 ga bo'lganda qoldiq 3 bo'lsa, 2N+1 sonini 5 ga bo'lgandagi qoldiqni toping.", options: ["A) 1", "B) 2", "C) 3", "D) 4"], correct: 1 },
+                        { q: "123456789 soni quyidagilardan qaysi biriga qoldiqsiz bo'linadi?", options: ["A) 9 ga", "B) 4 ga", "C) 5 ga", "D) 8 ga"], correct: 0 },
+                        { q: "10 dan 40 gacha bo'lgan sonlar orasida oxirgi raqami 3 bo'lgan nechta tub son bor?", options: ["A) 2 ta", "B) 3 ta", "C) 4 ta", "D) 1 ta"], correct: 1 },
+                        { q: "Aylanma harakatda 18 va 24 sonlarining ikkalasiga ham bo'linadigan eng kichik natural sonni toping.", options: ["A) 48", "B) 36", "C) 72", "D) 144"], correct: 2 },
+                        { q: "7x23y besh xonali son 45 ga qoldiqsiz bo'linadi. y=5 bo'lsa, x raqamini toping.", options: ["A) 1", "B) 2", "C) 3", "D) 4"], correct: 0 },
+                        { q: "Ikki xonali tub sonlar ichida raqamlari yig'indisi eng katta bo'lgan sonni toping.", options: ["A) 97", "B) 89", "C) 79", "D) 99"], correct: 2 },
+                        { q: "P va P+2 sonlarining ikkalasi ham tub sonlar bo'lsa, ular egizak tub sonlar deyiladi. Quyidagilardan qaysi biri egizak tub sonlar emas?", options: ["A) (3; 5)", "B) (11; 13)", "C) (17; 19)", "D) (23; 25)"], correct: 3 },
+                        { q: "Quyidagi ifodalardan qaysi birining qiymati doimo juft son bo'ladi (n - ixtiyoriy natural son)?", options: ["A) n²+n", "B) n²+1", "C) 2n+1", "D) n³"], correct: 0 },
+                        { q: "20 dan 50 gacha bo'lgan tub sonlar yig'indisini hisoblang.", options: ["A) 251", "B) 227", "C) 241", "D) 211"], correct: 0 }
+                    ]
+                }
             ],
+                
             2: [
                 { id: "m3", title: "Kvadrat tenglamalar", theory: "ax² + bx + c = 0 ko'rinishidagi tenglama kvadrat tenglama deyiladi. D = b² - 4ac.", tests: generateSampleTests("Kvadrat tenglamalar", 25) },
                 { id: "m4", title: "Logarifm", theory: "b sonining a asosga ko'ra logarifmi deb, b sonini hosil qilish uchun a sonini ko'tarish kerak bo'lgan darajaga aytiladi.", tests: generateSampleTests("Logarifm", 25) }
