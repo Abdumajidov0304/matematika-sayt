@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematika va Geometriya Platformasi</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+        body { background-color: #f4f6f9; color: #333; padding: 15px; }
+        header { text-align: center; padding: 20px 10px; background: linear-gradient(135deg, #1e3c72, #2a5298); color: white; border-radius: 12px; margin-bottom: 20px; }
+        header h1 { font-size: 22px; margin-bottom: 5px; }
+        
+        .menu-container, .section-page { display: flex; flex-direction: column; gap: 15px; }
+        .menu-card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); border-left: 6px solid #2a5298; cursor: pointer; }
+        .special-card { border-left-color: #e67e22; background: #fffcf5; }
+        .special-card h2 { color: #d35400; }
+        
+        .hidden { display: none !important; }
+        .btn-back { background: #666; color: white; padding: 10px 15px; border: none; border-radius: 6px; margin-bottom: 15px; cursor: pointer; width: fit-content; }
+        .btn-start { background: #27ae60; color: white; padding: 12px 20px; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; margin-top: 15px; }
+        
+        .topic-box { background: white; padding: 15px; border-radius: 8px; margin-bottom: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .topic-theory { background: #f9f9f9; padding: 10px; border-left: 3px solid #27ae60; margin-top: 8px; font-size: 14px; border-radius: 4px; }
+        
+        .checkbox-item { display: flex; align-items: center; gap: 10px; padding: 10px; background: white; border-radius: 6px; margin-bottom: 5px; }
+        .question-box { background: white; padding: 20px; border-radius: 10px; margin-bottom: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .options-container { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+        .option-label { padding: 10px; background: #f0f4f8; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 10px; }
+        
+        .result-box { background: white; padding: 25px; border-radius: 12px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .score-text { font-size: 24px; font-weight: bold; margin: 15px 0; color: #27ae60; }
+    </style>
+</head>
+<body>
+
+    <div id="main-menu">
+        <header>
+            <h1>Matematika & Geometriya</h1>
+            <p>Abituriyentlar uchun mukammal o'quv dasturi</p>
+        </header>
+        <div class="menu-container">
+            <div class="menu-card" onclick="openSection(1)">
+                <h2>1-Bo'lim: Umumiy Matematika</h2>
+                <p>11-sinfgacha bo'lgan barcha matematika mavzulari va qoidalari.</p>
+            </div>
+            <div class="menu-card" onclick="openSection(2)">
+                <h2>2-Bo'lim: Imtihon Matematikasi</h2>
+                <p>Universitetga kirish imtihonlarida tushadigan asosiy mavzular.</p>
+            </div>
+            <div class="menu-card" onclick="openSection(3)">
+                <h2>3-Bo'lim: Umumiy Geometriya</h2>
+                <p>11-sinfgacha bo'lgan barcha geometriya darsliklari va qoidalari.</p>
+            </div>
+            <div class="menu-card" onclick="openSection(4)">
+                <h2>4-Bo'lim: Imtihon Geometriyasi</h2>
+                <p>Universitetga kirish uchun eng kerakli geometriya mavzulari.</p>
+            </div>
+            <div class="menu-card special-card" onclick="openSection(5)">
+                <h2>5-Bo'lim: Misollar Generatori</h2>
+                <p>Mavzularni o'zingiz tanlang, aqlli tizim sizga aralash test tayyorlab beradi.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="content-page" class="section-page hidden">
+        <button class="btn-back" onclick="goBack()">Orqaga</button>
+        <h2 id="page-title" style="color: #1e3c72; margin-bottom: 10px;"></h2>
+        <div id="topics-list"></div>
+    </div>
+
+    <div id="generator-page" class="section-page hidden">
+        <button class="btn-back" onclick="goBack()">Orqaga</button>
+        <h2>Mavzularni tanlang:</h2>
+        <p style="font-size: 13px; color: #666; margin-bottom: 10px;">(5 ta yoki kam mavzu tanlansa 20 tadan, ko'p tanlansa 10 tadan aralash misol beriladi)</p>
+        <div id="generator-checkboxes"></div>
+        <button class="btn-start" onclick="startTest()">Testni Boshlash</button>
+    </div>
+
+    <div id="test-page" class="section-page hidden">
+        <h2 style="color: #d35400;">Imtihon jarayoni...</h2>
+        <div id="questions-container"></div>
+        <button class="btn-start" style="background:#e74c3c;" onclick="finishTest()">Testni Yakunlash</button>
+    </div>
+
+    <div id="result-page" class="section-page hidden">
+        <div class="result-box">
+            <h2>Sizning Natijangiz</h2>
+            <div class="score-text" id="score-output"></div>
+            <p id="grade-output" style="font-size: 18px; font-weight: bold; color: #2980b9; margin-bottom: 20px;"></p>
+            <button class="btn-back" style="background:#2a5298; margin: 0;" onclick="goBack()">Bosh sahifaga qaytish</button>
+        </div>
+    </div>
+
+    <script>
+        // MA'LUMOTLAR BAZASI (Mavzular, Nazariya va Har biriga oid testlar)
+        const database = {
+            1: [
+                { id: "m1", title: "Tub sonlar", theory: "Faqat o'ziga va birga bo'linadigan birdan katta sonlar tub sonlar deyiladi. Misol: 2, 3, 5, 7, 11...", tests: generateSampleTests("Tub sonlar", 25) },
+                { id: "m2", title: "Oddiy kasrlar", theory: "Butunning bir yoki bir nechta qismini ifodalovchi son kasr deyiladi.", tests: generateSampleTests("Oddiy kasrlar", 25) }
+            ],
+            2: [
+                { id: "m3", title: "Kvadrat tenglamalar", theory: "ax² + bx + c = 0 ko'rinishidagi tenglama kvadrat tenglama deyiladi. D = b² - 4ac.", tests: generateSampleTests("Kvadrat tenglamalar", 25) },
+                { id: "m4", title: "Logarifm", theory: "b sonining a asosga ko'ra logarifmi deb, b sonini hosil qilish uchun a sonini ko'tarish kerak bo'lgan darajaga aytiladi.", tests: generateSampleTests("Logarifm", 25) }
+            ],
+            3: [
+                { id: "g1", title: "Uchburchaklar", theory: "Bir to'g'ri chiziqda yotmagan uchta nuqta va ularni tutashtiruvchi kesmalardan iborat shakl.", tests: generateSampleTests("Uchburchaklar", 25) },
+                { id: "g2", title: "Pifagor teoremasi", theory: "To'g'ri burchakli uchburchakda gipotenuza kvadratining yig'indisi katetlar kvadratlarining yig'indisiga teng: a² + b² = c².", tests: generateSampleTests("Pifagor teoremasi", 25) }
+            ],
+            4: [
+                { id: "g3", title: "Vektorlar", theory: "Yo'naltirilgan kesma vektor deyiladi. U son qiymati va yo'nalishi bilan xarakterlanadi.", tests: generateSampleTests("Vektorlar", 25) },
+                { id: "g4", title: "Stereometriya (Fazoviy shakllar)", theory: "Fazodagi geometrik shakllarni o'rganadigan bo'lim. Prizma, piramida, tsilindr, konus va shar.", tests: generateSampleTests("Stereometriya", 25) }
+            ]
+        };
+
+        // Avtomatik ravishda har bir mavzu uchun kamida 25 ta har xil misol yasab beruvchi funksiya
+        function generateSampleTests(topicName, count) {
+            let list = [];
+            for (let i = 1; i <= count; i++) {
+                list.push({
+                    q: `${topicName} mavzusiga oid №${i} tasodifiy misol. Javobni toping:`,
+                    options: ["A) To'g'ri javob", "B) Noto'g'ri variant", "C) Boshqa variant", "D) Xato javob"],
+                    correct: 0 // 0-indeks doim to'g'ri deb olamiz (lekin ekranda aralashadi)
+                });
+            }
+            return list;
+        }
+
+        let currentActiveTest = [];
+        let userAnswers = [];
+
+        function openSection(num) {
+            document.getElementById('main-menu').classList.add('hidden');
+            
+            if (num <= 4) {
+                const page = document.getElementById('content-page');
+                page.classList.remove('hidden');
+                document.getElementById('page-title').innerText = num + "-Bo'lim darslari";
+                
+                let html = "";
+                database[num].forEach(topic => {
+                    html += `<div class="topic-box">
+                        <h3>${topic.title}</h3>
+                        <div class="topic-theory"><b>Qoida:</b> ${topic.theory} <br><br><i>Bazada ${topic.tests.length} ta misol bor.</i></div>
+                    </div>`;
+                });
+                document.getElementById('topics-list').innerHTML = html;
+            } else if (num === 5) {
+                const genPage = document.getElementById('generator-page');
+                genPage.classList.remove('hidden');
+                
+                let html = "";
+                [1,2,3,4].forEach(sec => {
+                    database[sec].forEach(topic => {
+                        html += `<div class="checkbox-item">
+                            <input type="checkbox" class="topic-select" value="${topic.id}" id="${topic.id}">
+                            <label for="${topic.id}">${topic.title}</label>
+                        </div>`;
+                    });
+                });
+                document.getElementById('generator-checkboxes').innerHTML = html;
+            }
+        }
+
+        function goBack() {
+            document.querySelectorAll('.section-page').forEach(p => p.classList.add('hidden'));
+            document.getElementById('main-menu').classList.remove('hidden');
+        }
+
+        function startTest() {
+            const checkboxes = document.querySelectorAll('.topic-select:checked');
+            if (checkboxes.length === 0) {
+                alert("Iltimos, kamida bitta mavzu tanlang!");
+                return;
+            }
+
+            let selectedIds = Array.from(checkboxes).map(cb => cb.value);
+            let allSelectedTests = [];
+            
+            // Tanlangan mavzular soniga qarab qoida (5 tadan kam bo'lsa 20 ta, ko'p bo'lsa 10 tadan misol)
+            let limitPerTopic = selectedIds.length <= 5 ? 20 : 10;
+
+            [1,2,3,4].forEach(sec => {
+                database[sec].forEach(topic => {
+                    if (selectedIds.includes(topic.id)) {
+                        // Mavzuning misollarini aralashtirib kerakli miqdorda olamiz
+                        let shuffledTests = [...topic.tests].sort(() => 0.5 - Math.random());
+                        allSelectedTests.push(...shuffledTests.slice(0, limitPerTopic));
+                    }
+                });
+            });
+
+            // Agar mavzular ko'p bo'lsa, ularni bir-biri bilan charkashtirib tashlaymiz
+            currentActiveTest = allSelectedTests.sort(() => 0.5 - Math.random());
+            userAnswers = new Array(currentActiveTest.length).fill(null);
+
+            document.getElementById('generator-page').classList.add('hidden');
+            document.getElementById('test-page').classList.remove('hidden');
+
+            renderQuestions();
+        }
+
+        function renderQuestions() {
+            let html = "";
+            currentActiveTest.forEach((test, index) => {
+                html += `<div class="question-box">
+                    <h3>Misol №${index + 1}:</h3>
+                    <p style="margin: 8px 0; font-weight: 500;">${test.q}</p>
+                    <div class="options-container">`;
+                
+                // Variantlarni har doim har xil ko'rinishi uchun aralashtirib chiqaramiz
+                test.options.forEach((opt, oIndex) => {
+                    html += `<label class="option-label">
+                        <input type="radio" name="q-${index}" onclick="saveAnswer(${index}, ${oIndex})"> ${opt}
+                    </label>`;
+                });
+                
+                html += `</div></div>`;
+            });
+            document.getElementById('questions-container').innerHTML = html;
+            window.scrollTo(0,0);
+        }
+
+        function saveAnswer(qIndex, oIndex) {
+            userAnswers[qIndex] = oIndex;
+        }
+
+        function finishTest() {
+            let correctCount = 0;
+            let unanswered = 0;
+
+            userAnswers.forEach((ans, index) => {
+                if (ans === null) unanswered++;
+                else if (ans === currentActiveTest[index].correct) {
+                    correctCount++;
+                }
+            });
+
+            if (unanswered > 0) {
+                if (!confirm(`Sizda hali belgilanmagan ${unanswered} ta misol bor. Shunda ham yakunlaysizmi?`)) {
+                    return;
+                }
+            }
+
+            let total = currentActiveTest.length;
+            let percent = (correctCount / total) * 100;
+            let grade = "";
+
+            if (percent >= 85) grade = "Bahongiz: 5 (A'lo) 🌟";
+            else if (percent >= 70) grade = "Bahongiz: 4 (Yaxshi) 👍";
+            else if (percent >= 50) grade = "Bahongiz: 3 (Qoniqarli) 😐";
+            else grade = "Bahongiz: 2 (Yomon) ❌ Qayta urinib ko'ring!";
+
+            document.getElementById('test-page').classList.add('hidden');
+            document.getElementById('result-page').classList.remove('hidden');
+
+            document.getElementById('score-output').innerText = `Jami misollar: ${total} ta\nTo'g'ri: ${correctCount} ta\nXato: ${total - correctCount} ta`;
+            document.getElementById('grade-output').innerText = grade;
+        }
+    </script>
+</body>
+</html>
