@@ -9,24 +9,19 @@
         body { background-color: #f4f6f9; color: #333; padding: 15px; }
         header { text-align: center; padding: 20px 10px; background: linear-gradient(135deg, #1e3c72, #2a5298); color: white; border-radius: 12px; margin-bottom: 20px; }
         header h1 { font-size: 22px; margin-bottom: 5px; }
-        
         .menu-container, .section-page { display: flex; flex-direction: column; gap: 15px; }
         .menu-card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); border-left: 6px solid #2a5298; cursor: pointer; }
         .special-card { border-left-color: #e67e22; background: #fffcf5; }
         .special-card h2 { color: #d35400; }
-        
         .hidden { display: none !important; }
         .btn-back { background: #666; color: white; padding: 10px 15px; border: none; border-radius: 6px; margin-bottom: 15px; cursor: pointer; width: fit-content; }
         .btn-start { background: #27ae60; color: white; padding: 12px 20px; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; margin-top: 15px; }
-        
         .topic-box { background: white; padding: 15px; border-radius: 8px; margin-bottom: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
-        .topic-theory { background: #f9f9f9; padding: 10px; border-left: 3px solid #27ae60; margin-top: 8px; font-size: 14px; border-radius: 4px; }
-        
+        .topic-theory { background: #f9f9f9; padding: 10px; border-left: 3px solid #27ae60; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
         .checkbox-item { display: flex; align-items: center; gap: 10px; padding: 10px; background: white; border-radius: 6px; margin-bottom: 5px; }
         .question-box { background: white; padding: 20px; border-radius: 10px; margin-bottom: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
         .options-container { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
         .option-label { padding: 10px; background: #f0f4f8; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 10px; }
-        
         .result-box { background: white; padding: 25px; border-radius: 12px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
         .score-text { font-size: 24px; font-weight: bold; margin: 15px 0; color: #27ae60; }
     </style>
@@ -41,7 +36,7 @@
         <div class="menu-container">
             <div class="menu-card" onclick="openSection(1)">
                 <h2>1-Bo'lim: Umumiy Matematika</h2>
-                <p>11-sinfgacha bo'lgan barcha matematika mavzulari va qoidalari.</p>
+                <p>11-sinfgacha bo'lgan barcha matematika darslari va qoidalari.</p>
             </div>
             <div class="menu-card" onclick="openSection(2)">
                 <h2>2-Bo'lim: Imtihon Matematikasi</h2>
@@ -92,20 +87,19 @@
     </div>
 
     <script>
-        // MA'LUMOTLAR BAZASI (Mavzular, Nazariya va Har biriga oid testlar)
+        // ASOSIY MA'LUMOTLAR BAZASI
         const database = {
             1: [
-                            1: [
                 { 
                     id: "m1", 
                     title: "Tub va murakkab sonlar. Bo'linish belgilari", 
-                    theory: "<b>1. Tub va murakkab sonlar:</b> Faqat o'ziga va 1 burchagiga (birlik) bo'linadigan birdan katta natural sonlar <b>tub sonlar</b> deyiladi (Masalan: 2, 3, 5, 7, 11, 13...). 1 dan katta bo'lgan va tub bo'lmagan (ya'ni 2 tadan ko'p bo'luvchiga ega) sonlar <b>murakkab sonlar</b> deyiladi (Masalan: 4, 6, 8, 9, 10...). 1 soni tub ham, murakkab ham emas. 2 - yagona juft tub son.<br><br><b>2. Bo'linish belgilari:</b><br>- <b>2 ga:</b> Oxirgi raqami juft bo'lsa.<br>- <b>3 ga va 9 ga:</b> Raqamlar yig'indisi 3 yoki 9 ga bo'linsa.<br>- <b>4 ga:</b> Oxirgi ikki raqami 00 bo'lsa yoki 4 ga bo'linsa.<br>- <b>5 ga:</b> Oxirgi raqami 0 yoki 5 bo'lsa.<br>- <b>6 ga:</b> Ham 2 ga, ham 3 ga bo'linsa.<br>- <b>8 ga:</b> Oxirgi uchta raqami 8 ga bo'linsa.<br>- <b>10 ga:</b> Oxirgi raqami 0 bo'lsa.", 
+                    theory: "<b>1. Tub va murakkab sonlar:</b> Faqat o'ziga va 1 ga bo'linadigan birdan katta natural sonlar <b>tub sonlar</b> deyiladi (Masalan: 2, 3, 5, 7, 11, 13...). 1 dan katta bo'lgan va tub bo'lmagan (ya'ni 2 tadan ko'p bo'luvchiga ega) sonlar <b>murakkab sonlar</b> deyiladi (Masalan: 4, 6, 8, 9, 10...). 1 soni tub ham, murakkab ham emas. 2 - yagona juft tub son.<br><br><b>2. Bo'linish belgilari:</b><br>- <b>2 ga:</b> Oxirgi raqami juft bo'lsa.<br>- <b>3 ga va 9 ga:</b> Raqamlar yig'indisi 3 yoki 9 ga bo'linsa.<br>- <b>4 ga:</b> Oxirgi ikki raqami 00 bo'lsa yoki 4 ga bo'linsa.<br>- <b>5 ga:</b> Oxirgi raqami 0 yoki 5 bo'lsa.<br>- <b>6 ga:</b> Ham 2 ga, ham 3 ga bo'linsa.<br>- <b>10 ga:</b> Oxirgi raqami 0 bo'lsa.", 
                     tests: [
                         { q: "Quyidagi sonlardan qaysi biri tub son?", options: ["A) 91", "B) 51", "C) 87", "D) 97"], correct: 3 },
                         { q: "1 dan 20 gacha bo'lgan natural sonlar orasida nechta tub son bor?", options: ["A) 7 ta", "B) 8 ta", "C) 9 ta", "D) 6 ta"], correct: 1 },
                         { q: "Quyidagi mulohazalardan qaysi biri noto'g'ri?", options: ["A) Barcha tub sonlar toq", "B) 2 - eng kichik tub son", "C) 1 tub ham, murakkab ham emas", "D) Ikki tub sonning ko'paytmasi murakkab son bo'ladi"], correct: 0 },
                         { q: "Quyidagi sonlardan qaysi biri 3 ga qoldiqsiz bo'linadi, lekin 9 ga bo'linmaydi?", options: ["A) 243", "B) 108", "C) 111", "D) 333"], correct: 2 },
-                        { q: "4x53 yetti xonali son emas, to'rt xonali son 9 ga bo'linishi uchun x o'rniga qanday raqam qo'yilishi kerak?", options: ["A) 4", "B) 6", "C) 5", "D) 3"], correct: 1 },
+                        { q: "4x53 to'rt xonali son 9 ga bo'linishi uchun x o'rniga qanday raqam qo'yilishi kerak?", options: ["A) 4", "B) 6", "C) 5", "D) 3"], correct: 1 },
                         { q: "Eng kichik murakkab son va eng kichik tub sonning ko'paytmasini toping.", options: ["A) 4", "B) 6", "C) 8", "D) 2"], correct: 2 },
                         { q: "Quyidagi sonlardan qaysi biri 6 ga qoldiqsiz bo'linadi?", options: ["A) 412", "B) 324", "C) 513", "D) 104"], correct: 1 },
                         { q: "34A2 to'rt xonali son 4 ga qoldiqsiz bo'linsa, A raqami qabul qilishi mumkin bo'lgan eng katta qiymatni toping.", options: ["A) 8", "B) 9", "C) 7", "D) 6"], correct: 1 },
@@ -115,12 +109,12 @@
                         { q: "Sonni 12 ga bo'lganda qoldiq 5 bo'lsa, shu sonni 3 ga bo'lgandagi qoldiqni toping.", options: ["A) 1", "B) 2", "C) 0", "D) 3"], correct: 1 },
                         { q: "Raqamlari turlicha bo'lgan eng kichik uch xonali murakkab sonni ko'rsating.", options: ["A) 100", "B) 101", "C) 102", "D) 103"], correct: 2 },
                         { q: "Qaysi juftlik o'zaro tub sonlardan iborat?", options: ["A) (9; 15)", "B) (8; 12)", "C) (14; 25)", "D) (21; 14)"], correct: 2 },
-                        { q: "725X soni 2 ga ham, 5 ga ham bo'linishi uchun X0 ko'paytma qanday bo'lishi kerak, ya'ni X raqami nechaga teng?", options: ["A) 5", "B) 2", "C) 0", "D) Xohlagan raqam"], correct: 2 },
+                        { q: "725X soni 2 ga ham, 5 ga ham bo'linishi uchun X raqami nechaga teng bo'lishi kerak?", options: ["A) 5", "B) 2", "C) 0", "D) 4"], correct: 2 },
                         { q: "Quyidagi sonlardan qaysi biri murakkab son emas?", options: ["A) 111", "B) 221", "C) 101", "D) 143"], correct: 2 },
                         { q: "N natural sonni 5 ga bo'lganda qoldiq 3 bo'lsa, 2N+1 sonini 5 ga bo'lgandagi qoldiqni toping.", options: ["A) 1", "B) 2", "C) 3", "D) 4"], correct: 1 },
                         { q: "123456789 soni quyidagilardan qaysi biriga qoldiqsiz bo'linadi?", options: ["A) 9 ga", "B) 4 ga", "C) 5 ga", "D) 8 ga"], correct: 0 },
                         { q: "10 dan 40 gacha bo'lgan sonlar orasida oxirgi raqami 3 bo'lgan nechta tub son bor?", options: ["A) 2 ta", "B) 3 ta", "C) 4 ta", "D) 1 ta"], correct: 1 },
-                        { q: "Aylanma harakatda 18 va 24 sonlarining ikkalasiga ham bo'linadigan eng kichik natural sonni toping.", options: ["A) 48", "B) 36", "C) 72", "D) 144"], correct: 2 },
+                        { q: "18 va 24 sonlarining ikkalasiga ham qoldiqsiz bo'linadigan eng kichik natural sonni toping.", options: ["A) 48", "B) 36", "C) 72", "D) 144"], correct: 2 },
                         { q: "7x23y besh xonali son 45 ga qoldiqsiz bo'linadi. y=5 bo'lsa, x raqamini toping.", options: ["A) 1", "B) 2", "C) 3", "D) 4"], correct: 0 },
                         { q: "Ikki xonali tub sonlar ichida raqamlari yig'indisi eng katta bo'lgan sonni toping.", options: ["A) 97", "B) 89", "C) 79", "D) 99"], correct: 2 },
                         { q: "P va P+2 sonlarining ikkalasi ham tub sonlar bo'lsa, ular egizak tub sonlar deyiladi. Quyidagilardan qaysi biri egizak tub sonlar emas?", options: ["A) (3; 5)", "B) (11; 13)", "C) (17; 19)", "D) (23; 25)"], correct: 3 },
@@ -129,33 +123,16 @@
                     ]
                 }
             ],
-                
             2: [
-                { id: "m3", title: "Kvadrat tenglamalar", theory: "ax² + bx + c = 0 ko'rinishidagi tenglama kvadrat tenglama deyiladi. D = b² - 4ac.", tests: generateSampleTests("Kvadrat tenglamalar", 25) },
-                { id: "m4", title: "Logarifm", theory: "b sonining a asosga ko'ra logarifmi deb, b sonini hosil qilish uchun a sonini ko'tarish kerak bo'lgan darajaga aytiladi.", tests: generateSampleTests("Logarifm", 25) }
+                { id: "m2", title: "Tezy orada qo'shiladi", theory: "Bu bo'limga tez orada imtihonning eng kerakli mavzulari kiritiladi.", tests: [] }
             ],
             3: [
-                { id: "g1", title: "Uchburchaklar", theory: "Bir to'g'ri chiziqda yotmagan uchta nuqta va ularni tutashtiruvchi kesmalardan iborat shakl.", tests: generateSampleTests("Uchburchaklar", 25) },
-                { id: "g2", title: "Pifagor teoremasi", theory: "To'g'ri burchakli uchburchakda gipotenuza kvadratining yig'indisi katetlar kvadratlarining yig'indisiga teng: a² + b² = c².", tests: generateSampleTests("Pifagor teoremasi", 25) }
+                { id: "g1", title: "Tezy orada qo'shiladi", theory: "Bu bo'limga tez orada barcha geometriya darslari kiritiladi.", tests: [] }
             ],
             4: [
-                { id: "g3", title: "Vektorlar", theory: "Yo'naltirilgan kesma vektor deyiladi. U son qiymati va yo'nalishi bilan xarakterlanadi.", tests: generateSampleTests("Vektorlar", 25) },
-                { id: "g4", title: "Stereometriya (Fazoviy shakllar)", theory: "Fazodagi geometrik shakllarni o'rganadigan bo'lim. Prizma, piramida, tsilindr, konus va shar.", tests: generateSampleTests("Stereometriya", 25) }
+                { id: "g2", title: "Tezy orada qo'shiladi", theory: "Bu bo'limga tez orada imtihon geometriyasi darslari kiritiladi.", tests: [] }
             ]
         };
-
-        // Avtomatik ravishda har bir mavzu uchun kamida 25 ta har xil misol yasab beruvchi funksiya
-        function generateSampleTests(topicName, count) {
-            let list = [];
-            for (let i = 1; i <= count; i++) {
-                list.push({
-                    q: `${topicName} mavzusiga oid №${i} tasodifiy misol. Javobni toping:`,
-                    options: ["A) To'g'ri javob", "B) Noto'g'ri variant", "C) Boshqa variant", "D) Xato javob"],
-                    correct: 0 // 0-indeks doim to'g'ri deb olamiz (lekin ekranda aralashadi)
-                });
-            }
-            return list;
-        }
 
         let currentActiveTest = [];
         let userAnswers = [];
@@ -169,12 +146,16 @@
                 document.getElementById('page-title').innerText = num + "-Bo'lim darslari";
                 
                 let html = "";
-                database[num].forEach(topic => {
-                    html += `<div class="topic-box">
-                        <h3>${topic.title}</h3>
-                        <div class="topic-theory"><b>Qoida:</b> ${topic.theory} <br><br><i>Bazada ${topic.tests.length} ta misol bor.</i></div>
-                    </div>`;
-                });
+                if(database[num] && database[num].length > 0) {
+                    database[num].forEach(topic => {
+                        html += `<div class="topic-box">
+                            <h3>${topic.title}</h3>
+                            <div class="topic-theory"><b>Nazariya:</b><br>${topic.theory}<br><br><i>Bazada ${topic.tests.length} ta test bor.</i></div>
+                        </div>`;
+                    });
+                } else {
+                    html = "<p style='padding:15px;'>Hozircha darslar mavjud emas.</p>";
+                }
                 document.getElementById('topics-list').innerHTML = html;
             } else if (num === 5) {
                 const genPage = document.getElementById('generator-page');
@@ -182,13 +163,18 @@
                 
                 let html = "";
                 [1,2,3,4].forEach(sec => {
-                    database[sec].forEach(topic => {
-                        html += `<div class="checkbox-item">
-                            <input type="checkbox" class="topic-select" value="${topic.id}" id="${topic.id}">
-                            <label for="${topic.id}">${topic.title}</label>
-                        </div>`;
-                    });
+                    if(database[sec]) {
+                        database[sec].forEach(topic => {
+                            if(topic.tests.length > 0) {
+                                html += `<div class="checkbox-item">
+                                    <input type="checkbox" class="topic-select" value="${topic.id}" id="${topic.id}">
+                                    <label for="${topic.id}">${topic.title}</label>
+                                </div>`;
+                            }
+                        });
+                    }
                 });
+                if(html === "") html = "<p style='padding:10px;'>Hozircha testlar uchun faol mavzular yo'q.</p>";
                 document.getElementById('generator-checkboxes').innerHTML = html;
             }
         }
@@ -207,21 +193,19 @@
 
             let selectedIds = Array.from(checkboxes).map(cb => cb.value);
             let allSelectedTests = [];
-            
-            // Tanlangan mavzular soniga qarab qoida (5 tadan kam bo'lsa 20 ta, ko'p bo'lsa 10 tadan misol)
             let limitPerTopic = selectedIds.length <= 5 ? 20 : 10;
 
             [1,2,3,4].forEach(sec => {
-                database[sec].forEach(topic => {
-                    if (selectedIds.includes(topic.id)) {
-                        // Mavzuning misollarini aralashtirib kerakli miqdorda olamiz
-                        let shuffledTests = [...topic.tests].sort(() => 0.5 - Math.random());
-                        allSelectedTests.push(...shuffledTests.slice(0, limitPerTopic));
-                    }
-                });
+                if(database[sec]) {
+                    database[sec].forEach(topic => {
+                        if (selectedIds.includes(topic.id)) {
+                            let shuffledTests = [...topic.tests].sort(() => 0.5 - Math.random());
+                            allSelectedTests.push(...shuffledTests.slice(0, limitPerTopic));
+                        }
+                    });
+                }
             });
 
-            // Agar mavzular ko'p bo'lsa, ularni bir-biri bilan charkashtirib tashlaymiz
             currentActiveTest = allSelectedTests.sort(() => 0.5 - Math.random());
             userAnswers = new Array(currentActiveTest.length).fill(null);
 
@@ -239,7 +223,6 @@
                     <p style="margin: 8px 0; font-weight: 500;">${test.q}</p>
                     <div class="options-container">`;
                 
-                // Variantlarni har doim har xil ko'rinishi uchun aralashtirib chiqaramiz
                 test.options.forEach((opt, oIndex) => {
                     html += `<label class="option-label">
                         <input type="radio" name="q-${index}" onclick="saveAnswer(${index}, ${oIndex})"> ${opt}
@@ -262,32 +245,5 @@
 
             userAnswers.forEach((ans, index) => {
                 if (ans === null) unanswered++;
-                else if (ans === currentActiveTest[index].correct) {
-                    correctCount++;
-                }
-            });
-
-            if (unanswered > 0) {
-                if (!confirm(`Sizda hali belgilanmagan ${unanswered} ta misol bor. Shunda ham yakunlaysizmi?`)) {
-                    return;
-                }
-            }
-
-            let total = currentActiveTest.length;
-            let percent = (correctCount / total) * 100;
-            let grade = "";
-
-            if (percent >= 85) grade = "Bahongiz: 5 (A'lo) 🌟";
-            else if (percent >= 70) grade = "Bahongiz: 4 (Yaxshi) 👍";
-            else if (percent >= 50) grade = "Bahongiz: 3 (Qoniqarli) 😐";
-            else grade = "Bahongiz: 2 (Yomon) ❌ Qayta urinib ko'ring!";
-
-            document.getElementById('test-page').classList.add('hidden');
-            document.getElementById('result-page').classList.remove('hidden');
-
-            document.getElementById('score-output').innerText = `Jami misollar: ${total} ta\nTo'g'ri: ${correctCount} ta\nXato: ${total - correctCount} ta`;
-            document.getElementById('grade-output').innerText = grade;
-        }
-    </script>
-</body>
-</html>
+                else if (ans === currentActiveTest[index].correct
+                         
